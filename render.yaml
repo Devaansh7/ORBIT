@@ -1,0 +1,18 @@
+# Render.com setup: New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: orbit
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ORBIT_MEMBERS   # who gets full access, e.g.  me:YOURSECRETCODE
+        sync: false
+      - key: WINDY_API_KEY   # optional: free key from api.windy.com/keys adds India + 35 more countries
+        sync: false
+      - key: TRUST_PROXY     # Render's proxy adds the real visitor address; needed for fair rate limits
+        value: "1"
+      - key: ORBIT_SECRET    # random string that keeps people signed in
+        generateValue: true

@@ -1,0 +1,8 @@
+[
+  {
+    "name": "NASA (live when broadcasting)",
+    "type": "youtube",
+    "url": "https://www.youtube.com/embed/live_stream?channel=UCLA_DiR1FfKNvjuUpBHmylQ",
+    "note": "Example entry. Shows NASA's current live broadcast, if there is one."
+  }
+]

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What Orbit is and how it works: live cameras, satellites and a 3D globe in your browser.">
+  <meta property="og:title" content="About Orbit">
+  <meta property="og:description" content="What Orbit is and how it works: live cameras, satellites and a 3D globe in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1430">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>About Orbit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">🪐 Orbit</a>
+    <nav>
+      <a href="/">Map</a>
+      <a href="/camera">Be a camera</a>
+      <a href="/watch">Watch</a>
+      <a href="/public">Public cams</a>
+      <a href="/about" class="active">About</a>
+      <a href="/login" id="authLink" class="auth">Sign in</a>
+    </nav>
+  </header>
+  <main>
+    <h1>See your cameras from anywhere</h1>
+    <p class="lead">Turn a spare phone or laptop into a live camera, watch it from anywhere in the world, share it with people you choose, and browse public live cams.</p>
+
+    <div class="grid">
+      <a class="card" href="/">
+        <h3>🗺️ Camera map</h3>
+        <p>A satellite globe with every camera you can watch and live satellites orbiting overhead. Click anything to see it.</p>
+      </a>
+      <a class="card" href="/camera">
+        <h3>📷 Be a camera</h3>
+        <p>Open this on the device you want to watch through. It streams live and gives you a private link.</p>
+      </a>
+      <a class="card" href="/watch">
+        <h3>👀 Watch</h3>
+        <p>View your cameras, or ones people shared with you, in one grid, from any browser.</p>
+      </a>
+      <a class="card" href="/public">
+        <h3>🌍 Public cams</h3>
+        <p>City, traffic, weather and wildlife streams that are published for everyone to watch.</p>
+      </a>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="muted">
+      <li>On the camera device, open <strong>Be a camera</strong> and tap <em>Start broadcasting</em>.</li>
+      <li>Copy the private link. Open it on your own phone, or send it to someone you trust.</li>
+      <li>Video goes straight from camera to viewer. The server never sees or stores it.</li>
+    </ol>
+    <div class="notice">
+      A camera only streams while its page is open and shows <strong>● LIVE</strong>, and only to people
+      who have its access link. Generate a new key at any time to cut off old links.
+    </div>
+  </main>
+  <script src="/auth.js" defer></script>
+</body>
+</html>

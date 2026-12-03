@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn any phone or laptop into a private live camera you can watch from anywhere in the world.">
+  <meta property="og:title" content="Orbit: turn your phone into a live camera">
+  <meta property="og:description" content="Turn any phone or laptop into a private live camera you can watch from anywhere in the world.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1430">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Orbit: turn your phone into a live camera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">🪐 Orbit</a>
+    <nav>
+      <a href="/">Map</a>
+      <a href="/camera" class="active">Be a camera</a>
+      <a href="/watch">Watch</a>
+      <a href="/public">Public cams</a>
+      <a href="/about">About</a>
+      <a href="/login" id="authLink" class="auth">Sign in</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Turn this device into a camera</h1>
+    <p class="lead">Stream this device's camera to people who have the access link. Video goes directly to viewers, not through the server.</p>
+
+    <div class="grid split">
+      <div>
+        <div class="video-wrap">
+          <video id="preview" autoplay playsinline muted></video>
+          <span id="liveBadge" class="badge hidden">● LIVE</span>
+        </div>
+        <div class="row">
+          <button id="startBtn" class="primary">Start broadcasting</button>
+          <button id="stopBtn" class="danger hidden">Stop</button>
+          <button id="flipBtn" class="hidden">Switch camera</button>
+          <label style="margin:0;display:flex;gap:6px;align-items:center;color:var(--text)">
+            <input id="audioChk" type="checkbox" style="width:auto"> Include microphone
+          </label>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div class="card">
+        <label for="camName">Camera name</label>
+        <input id="camName" maxlength="60" placeholder="e.g. Living room">
+
+        <label for="camSelect">Camera</label>
+        <select id="camSelect"><option value="">Default camera</option></select>
+
+        <label style="display:flex;gap:8px;align-items:flex-start;color:var(--text);margin-top:14px">
+          <input id="mapChk" type="checkbox" style="width:auto;margin-top:4px">
+          <span>Show on map<br><span class="muted" style="font-size:13px">Shares this device's location, only with people who have the access link.</span></span>
+        </label>
+
+        <div id="shareBox" class="hidden">
+          <h2>Share access</h2>
+          <p class="muted" style="font-size:14px;margin:0 0 8px">Anyone with this link can watch while you're broadcasting. Only share it with people you trust.</p>
+          <div id="shareLink" class="share"></div>
+          <div class="row">
+            <button id="copyBtn">Copy link</button>
+            <button id="newKeyBtn" title="Old links stop working">New access key</button>
+          </div>
+          <h2>Viewers (<span id="viewerCount">0</span>)</h2>
+          <ul id="viewerList" class="list"><li class="muted">Nobody is watching.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      Keep this page open and the screen on while broadcasting. On phones, plug in the charger —
+      streaming video uses a lot of battery.
+    </div>
+  </main>
+  <script type="module" src="/camera.js"></script>
+  <script src="/auth.js" defer></script>
+</body>
+</html>

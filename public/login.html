@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Orbit · Sign in</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { min-height: 100dvh; display: grid; place-items: center; padding: 16px;
+      background: radial-gradient(ellipse at center, #0b1430 0%, #03050b 70%); }
+    .login { width: 100%; max-width: 380px; text-align: center; }
+    .login .planet { font-size: 56px; filter: drop-shadow(0 0 24px #7aa7ff88); }
+    .login h1 { margin: 8px 0 4px; font-size: 32px;
+      background: linear-gradient(90deg, #7aa7ff, #c07bff 50%, #ffb347); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .login form { margin-top: 20px; text-align: left; }
+    .login button { width: 100%; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card login">
+    <div class="planet">🪐</div>
+    <h1>Orbit</h1>
+    <p class="muted" style="margin:0">Owner sign-in. The map and public cameras are open to everyone. Sign in for full access, like turning a phone into a camera.</p>
+    <form method="post" action="/login">
+      <label for="code">Access code</label>
+      <input id="code" name="code" type="password" autocomplete="current-password" required autofocus>
+      <button class="primary">Enter</button>
+    </form>
+    <div id="err" class="status error"></div>
+    <p class="small" style="margin-top:16px"><a href="/" style="color:var(--accent)">← Back to the map</a></p>
+  </div>
+  <script src="/login.js"></script>
+</body>
+</html>

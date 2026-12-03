@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spin a 3D satellite globe, click thousands of live public cameras around the world, track the ISS and satellites in real time, and turn your phone into your own camera.">
+  <meta property="og:title" content="Orbit: live cameras & satellites on a 3D globe">
+  <meta property="og:description" content="Spin a 3D satellite globe, click thousands of live public cameras around the world, track the ISS and satellites in real time, and turn your phone into your own camera.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1430">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Orbit: live cameras & satellites on a 3D globe</title>
+  <link rel="stylesheet" href="/vendor/maplibre-gl.css" integrity="sha384-gNYNsUmuZqDYiT3gbirWTV5K7rt71RoveS/yXAaU09d4ZUmeDVTD3XoqB6uJAIFR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="map-page">
+  <header>
+    <a class="brand" href="/">🪐 Orbit</a>
+    <nav>
+      <a href="/" class="active">Map</a>
+      <a href="/camera">Be a camera</a>
+      <a href="/watch">Watch</a>
+      <a href="/public">Public cams</a>
+      <a href="/about">About</a>
+      <a href="/login" id="authLink" class="auth">Sign in</a>
+    </nav>
+  </header>
+
+  <div class="map-wrap">
+  <div id="map"></div>
+
+  <div id="mapTools" class="map-card">
+    <div class="hud">
+      <span class="pulse"></span>
+      <span id="hudText">Loading cameras…</span>
+    </div>
+    <div id="mapStatus" class="status small" role="status"></div>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search cameras… (e.g. London, Helsinki, Brooklyn)" autocomplete="off">
+      <ul id="results" class="results hidden"></ul>
+    </div>
+    <div class="legend">
+      <div class="status-filters" role="group" aria-label="Camera status">
+        <label class="sf live"><input type="checkbox" id="fLive" checked><span class="dot"></span> Live video <b id="nLive"></b></label>
+        <label class="sf snap"><input type="checkbox" id="fSnap" checked><span class="dot"></span> Snapshot <b id="nSnap"></b></label>
+        <label class="sf off"><input type="checkbox" id="fOff" checked><span class="dot"></span> Offline <b id="nOff"></b></label>
+      </div>
+      <label><input type="checkbox" id="showMonuments" checked> <span class="dot monument">🏛</span> Monuments <span id="monumentCount" class="muted"></span></label>
+      <label><input type="checkbox" id="showCinematic" checked> <span class="dot cine">🎬</span> Cinematic views <span id="cinematicCount" class="muted"></span></label>
+      <label><input type="checkbox" id="showQuakes" checked> <span class="dot quake"></span> Earthquakes <span id="quakeCount" class="muted"></span></label>
+      <label><input type="checkbox" id="showPlanes"> <span class="dot plane">✈</span> Live planes <span id="planeCount" class="muted"></span></label>
+      <label><input type="checkbox" id="showSatPhoto"> <span class="dot satphoto"></span> Satellite photo of Earth <span id="satPhotoDate" class="muted"></span></label>
+      <label><input type="checkbox" id="showWeather"> <span class="dot rain"></span> Weather radar <span id="rainTime" class="muted"></span></label>
+      <label><input type="checkbox" id="showNight" checked> <span class="dot night"></span> Day / night shadow</label>
+      <label><input type="checkbox" id="showSats" checked> <span class="dot sat"></span> Satellites <span id="satCount" class="muted"></span></label>
+      <label class="sub hidden" id="starlinkRow"><input type="checkbox" id="showStarlink"> Show Starlink swarm <span id="starlinkCount" class="muted"></span></label>
+      <label><input type="checkbox" id="showMine" checked> <span class="dot mine"></span> Your cameras <span id="mineCount" class="muted"></span></label>
+    </div>
+    <div class="actions">
+      <button id="randomBtn" class="glow-btn"title="Fly to a random camera">🎲 Random</button>
+      <button id="tourBtn">✈️ Tour</button>
+      <button id="issBtn" title="Find the International Space Station">🛰️ ISS</button>
+    </div>
+    <div class="actions">
+      <button id="nearBtn" title="Cameras closest to you">📍 Near me</button>
+      <button id="monumentBtn" title="Fly to a random monument">🏛️ Monuments</button>
+      <button id="favBtn" title="Your favourite cameras">⭐ <span id="favCount"></span></button>
+    </div>
+    <div class="actions">
+      <button id="sunriseBtn" title="Tour of places where the sun is rising right now">🌅 Sunrise</button>
+      <button id="wallBtn" title="Watch your pinned cameras side by side">📺 Wall <span id="wallCount"></span></button>
+    </div>
+    <div class="actions">
+      <button id="satCamBtn" class="sat-btn" title="Cameras on satellites looking at Earth">🛰️ Satellite cams</button>
+      <button id="spaceBtn" class="space-btn" title="Live pictures of the Sun, aurora and Mars">🌌 Space live</button>
+    </div>
+    <div class="actions">
+      <button id="isroBtn" class="isro-btn" title="ISRO satellites, INSAT camera and live launches">🇮🇳 ISRO</button>
+    </div>
+    <div id="countries" class="chips"></div>
+    <div id="mineOffMap" class="muted small"></div>
+  </div>
+
+  <aside id="panel" class="map-card panel hidden" aria-live="polite">
+    <div class="cam-title" style="margin-top:0">
+      <div style="min-width:0">
+        <strong id="panelTitle"></strong>
+        <div id="panelSub" class="muted small"></div>
+      </div>
+      <button id="panelClose" title="Close">✕</button>
+    </div>
+    <div id="panelBody" style="margin-top:10px"></div>
+  </aside>
+  </div>
+
+  <div id="wall" class="wall hidden" role="dialog" aria-label="Camera wall">
+    <div class="wall-bar">
+      <strong>📺 Camera wall</strong>
+      <span class="muted small">Pin cameras with 📌 in their panel (up to 9).</span>
+      <button id="wallClose">✕ Close</button>
+    </div>
+    <div id="wallGrid" class="wall-grid"></div>
+  </div>
+
+  <script src="/vendor/maplibre-gl.js" integrity="sha384-+lUuBfYPFhXoYgLkRnetuXp82VwUdc35u2K/s062Dxo2TJgB+8bY8aztbpLMbh9i"></script>
+  <script src="/vendor/hls.min.js" integrity="sha384-w6Gb3fXHb5e1LUYa/hYA5Q41bEDglN5ZPCG7Jvnoo8/X90oGnlPqBlBJCe38mEMm"></script>
+  <script src="/vendor/satellite.min.js" integrity="sha384-J3D70NIZSVUuhQbp4W22OKF/xNWQjCEXmLxpnBp4CNDaQ+TbS1mmDZ2W3wlgqpKj"></script>
+  <script type="module" src="/map.js"></script>
+  <script src="/auth.js" defer></script>
+</body>
+</html>

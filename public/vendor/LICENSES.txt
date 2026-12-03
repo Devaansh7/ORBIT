@@ -1,0 +1,7 @@
+Third-party libraries bundled with Orbit (unchanged copies of the npm releases):
+
+maplibre-gl 5.8.0  - BSD-3-Clause - https://github.com/maplibre/maplibre-gl-js
+hls.js 1.5.13      - Apache-2.0   - https://github.com/video-dev/hls.js
+satellite.js 6.0.2 - MIT          - https://github.com/shashwatak/satellite-js
+
+They are served from Orbit itself so the app works even where CDNs are blocked.

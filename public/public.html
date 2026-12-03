@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="City, traffic, weather and space live streams that are published for everyone to watch.">
+  <meta property="og:title" content="Orbit: public live cams">
+  <meta property="og:description" content="City, traffic, weather and space live streams that are published for everyone to watch.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1430">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Orbit: public live cams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">🪐 Orbit</a>
+    <nav>
+      <a href="/">Map</a>
+      <a href="/camera">Be a camera</a>
+      <a href="/watch">Watch</a>
+      <a href="/public" class="active">Public cams</a>
+      <a href="/about">About</a>
+      <a href="/login" id="authLink" class="auth">Sign in</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Public live cams</h1>
+    <p class="lead">Streams that their owners publish for anyone to watch: city, traffic, weather, wildlife and space cams.</p>
+
+    <div id="cams" class="grid" style="margin-bottom:24px"></div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Add a public camera</h2>
+      <form id="addForm">
+        <label for="name">Name</label>
+        <input id="name" required maxlength="80" placeholder="e.g. Times Square">
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="youtube">YouTube live (video link or channel ID)</option>
+          <option value="hls">HLS stream (.m3u8 link)</option>
+          <option value="image">Snapshot webcam (image that refreshes)</option>
+          <option value="iframe">Embeddable player page</option>
+        </select>
+        <label for="url">Link</label>
+        <input id="url" required placeholder="https://…">
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px">
+          <div><label for="lat">Latitude <span class="muted">(to show on map)</span></label><input id="lat" inputmode="decimal" placeholder="40.758"></div>
+          <div><label for="lng">Longitude</label><input id="lng" inputmode="decimal" placeholder="-73.985"></div>
+        </div>
+        <p class="muted" style="font-size:13px;margin:6px 0 0">Tip: click any spot on the map and choose “Add a public camera here” to fill these in.</p>
+        <div class="row"><button class="primary">Add</button></div>
+      </form>
+      <div class="notice">
+        Only add cameras that are published for public viewing, like official city, park or
+        broadcaster streams. Cameras you add are saved in this browser. To change the defaults
+        for everyone, edit <code>public/public-cams.json</code>.
+      </div>
+    </div>
+  </main>
+  <script src="/vendor/hls.min.js" integrity="sha384-w6Gb3fXHb5e1LUYa/hYA5Q41bEDglN5ZPCG7Jvnoo8/X90oGnlPqBlBJCe38mEMm"></script>
+  <script type="module" src="/public.js"></script>
+  <script src="/auth.js" defer></script>
+</body>
+</html>
